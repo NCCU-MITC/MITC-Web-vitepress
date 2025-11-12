@@ -3,7 +3,7 @@
     <div class="cards-container">
       <div v-for="post in sortedPosts" :key="post.title" class="card">
         <a :href="post.link" class="card-link">
-          <img :src="post.image" alt="Card Image" class="card-image" />
+          <img :src="withBase(post.image)" alt="Card Image" class="card-image" />
           <h3 class="card-title">{{ post.title }}</h3>
           <p class="card-description">{{ post.description }}</p>
         </a>
@@ -13,6 +13,7 @@
   
   <script setup>
   import { ref, computed, onMounted } from 'vue';
+  import { withBase } from 'vitepress'
   
   const posts = ref([]);
   
